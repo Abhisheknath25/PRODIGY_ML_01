@@ -10,10 +10,14 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.32%2B-red?logo=streamlit&logoColor=white)](https://streamlit.io)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 
-**A Linear Regression model that predicts house sale prices using the Ames Housing Dataset.**  
-Comes with a **Streamlit web app** for interactive predictions and a **FastAPI REST API** for programmatic access.
+**A Linear Regression model that predicts residential house sale prices using the Ames Housing Dataset.**
 
-**🌐 Live Web App → [https://appigyml01-ayga9j3fukya5hk2j4my5t.streamlit.app/](https://appigyml01-ayga9j3fukya5hk2j4my5t.streamlit.app/)**
+| 🌐 Live Web App | 📡 Live API | 📖 API Docs |
+|:---:|:---:|:---:|
+| [Streamlit App](https://appigyml01-ayga9j3fukya5hk2j4my5t.streamlit.app/) | `https://house-price-api.onrender.com` | `https://house-price-api.onrender.com/docs` |
+
+> **Note:** Replace `house-price-api` in the API URL with your actual Render app name after deployment.  
+> See [Deploy the API](#-deploy-the-api-to-render-free) below.
 
 </div>
 
@@ -21,101 +25,65 @@ Comes with a **Streamlit web app** for interactive predictions and a **FastAPI R
 
 ## 📋 Table of Contents
 
-- [Overview](#-overview)
+- [Live Links](#-live-links)
 - [How to Use the Web App](#-how-to-use-the-web-app)
-- [REST API Endpoints](#-rest-api-endpoints)
-  - [Run the API locally](#run-the-api-locally)
-  - [GET /](#get-)
-  - [GET /health](#get-health)
-  - [GET /features](#get-features)
-  - [POST /predict](#post-predict-)
-  - [GET /model/metrics](#get-modelmetrics)
-  - [GET /model/retrain](#get-modelretrain)
+- [API Endpoints](#-api-endpoints)
+- [Deploy the API to Render (Free)](#-deploy-the-api-to-render-free)
 - [Run Locally](#-run-locally)
 - [Project Structure](#-project-structure)
 - [Model Details](#-model-details)
-- [Dataset](#-dataset)
 
 ---
 
-## 🔍 Overview
+## 🔗 Live Links
 
-This project implements a **Linear Regression** model to predict residential house prices based on 6 key property features. Built as **Task 1** of the Prodigy ML Internship.
-
-| Component | Technology | Purpose |
-|-----------|-----------|---------|
-| ML Model | scikit-learn | Linear Regression trained on Ames Housing data |
-| Web App | Streamlit | Interactive UI with live price prediction |
-| REST API | FastAPI | HTTP endpoints for programmatic access |
-| Charts | Plotly | Feature importance, Actual vs Predicted, Residuals |
+| Resource | URL |
+|----------|-----|
+| 🌐 Streamlit Web App | https://appigyml01-ayga9j3fukya5hk2j4my5t.streamlit.app/ |
+| 📡 REST API Base URL | `https://<your-render-app-name>.onrender.com` |
+| 📖 Swagger UI (API Docs) | `https://<your-render-app-name>.onrender.com/docs` |
+| 📘 ReDoc (API Docs) | `https://<your-render-app-name>.onrender.com/redoc` |
+| 💻 GitHub Repo | https://github.com/Abhisheknath25/PRODIGY_ML_01 |
 
 ---
 
 ## 🖥️ How to Use the Web App
 
-Visit the live app: **[https://appigyml01-ayga9j3fukya5hk2j4my5t.streamlit.app/](https://appigyml01-ayga9j3fukya5hk2j4my5t.streamlit.app/)**
+Visit: **[https://appigyml01-ayga9j3fukya5hk2j4my5t.streamlit.app/](https://appigyml01-ayga9j3fukya5hk2j4my5t.streamlit.app/)**
 
-### Step 1 — Adjust the Sliders (Left Sidebar)
-
-| Slider | What it means | Typical Range |
-|--------|--------------|---------------|
-| 🏗️ Living Area (sq ft) | Above-ground interior living space | 500 – 4,000 |
-| 🏚️ Basement Area (sq ft) | Total basement area | 0 – 2,500 |
-| 📅 Year Built | Year of original construction | 1900 – 2010 |
-| 🛏️ Bedrooms | Bedrooms above ground | 1 – 8 |
-| 🚿 Full Bathrooms | Full bathrooms | 1 – 4 |
-| 🚗 Garage Capacity | Cars the garage can hold | 0 – 4 |
-
-### Step 2 — Read the Prediction Card
-
-```
-✨ ESTIMATED SALE PRICE
-       $198,450
-Confidence range: $178,605 – $218,295
-```
-
-The price updates **instantly** as you move any slider.
-
-### Step 3 — Explore the Charts
-
-Scroll down to see three interactive charts:
-- **Feature Importance** — which inputs drive price the most
-- **Actual vs Predicted** — scatter plot of model accuracy on test data
-- **Residuals Distribution** — histogram of prediction errors
+1. Use the **sidebar sliders** to set house features (living area, bedrooms, bathrooms, year built, etc.)
+2. The **Estimated Sale Price** updates instantly in the center card
+3. Scroll down to explore 3 **interactive charts** — feature importance, actual vs predicted, and residuals
 
 ---
 
-## 🔌 REST API Endpoints
+## 📡 API Endpoints
 
-The project includes a **FastAPI** REST API (`api.py`) that exposes the model as HTTP endpoints — useful for integrating predictions into your own apps, scripts, or tools.
+The REST API is built with **FastAPI**. Once deployed on Render, replace `localhost:8000` with your live Render URL in all examples below.
 
-### Run the API locally
-
-```bash
-# Install dependencies
-pip install -r requirements.txt
-
-# Start the API server
-python api.py
+```
+Base URL (local):   http://localhost:8000
+Base URL (deployed): https://<your-app-name>.onrender.com
 ```
 
-The API will be live at: `http://localhost:8000`
-
-Interactive Swagger docs: **http://localhost:8000/docs**  
-ReDoc documentation: **http://localhost:8000/redoc**
+> 💡 **Interactive Docs:** After deploying, open `https://<your-app-name>.onrender.com/docs`  
+> to test all endpoints directly in your browser — no code needed!
 
 ---
 
-### `GET /`
+### `GET /` — Welcome
 
-Returns a welcome message and a list of all available endpoints.
+Returns a list of all available endpoints.
 
-**Request**
 ```bash
-curl http://localhost:8000/
+# Local
+curl https://house-price-api.onrender.com/
+
+# Deployed
+curl https://<your-app-name>.onrender.com/
 ```
 
-**Response**
+**Response:**
 ```json
 {
   "message": "🏠 House Price Prediction API",
@@ -134,16 +102,15 @@ curl http://localhost:8000/
 
 ---
 
-### `GET /health`
+### `GET /health` — Health Check
 
-Check if the API is running and the model is loaded.
+Check if the API is live and the model is loaded.
 
-**Request**
 ```bash
-curl http://localhost:8000/health
+curl https://<your-app-name>.onrender.com/health
 ```
 
-**Response**
+**Response:**
 ```json
 {
   "status": "healthy",
@@ -154,61 +121,24 @@ curl http://localhost:8000/health
 
 ---
 
-### `GET /features`
+### `GET /features` — Feature Metadata
 
-Returns metadata about each input feature — including valid min/max ranges and median defaults. Use this to validate user input before calling `/predict`.
+Returns valid input ranges for each house feature. Use this to validate inputs before calling `/predict`.
 
-**Request**
 ```bash
-curl http://localhost:8000/features
+curl https://<your-app-name>.onrender.com/features
 ```
 
-**Response**
+**Response:**
 ```json
 {
   "features": {
-    "GrLivArea": {
-      "label": "Above Ground Living Area",
-      "unit": "sq ft",
-      "min": 438,
-      "max": 3228,
-      "median": 1464
-    },
-    "BedroomAbvGr": {
-      "label": "Bedrooms Above Ground",
-      "unit": "count",
-      "min": 1,
-      "max": 6,
-      "median": 3
-    },
-    "FullBath": {
-      "label": "Full Bathrooms",
-      "unit": "count",
-      "min": 1,
-      "max": 3,
-      "median": 2
-    },
-    "TotalBsmtSF": {
-      "label": "Total Basement Area",
-      "unit": "sq ft",
-      "min": 0,
-      "max": 2153,
-      "median": 991
-    },
-    "YearBuilt": {
-      "label": "Year Built",
-      "unit": "year",
-      "min": 1900,
-      "max": 2010,
-      "median": 1973
-    },
-    "GarageCars": {
-      "label": "Garage Capacity",
-      "unit": "cars",
-      "min": 0,
-      "max": 4,
-      "median": 2
-    }
+    "GrLivArea":    { "label": "Above Ground Living Area", "unit": "sq ft", "min": 438,  "max": 3228, "median": 1464 },
+    "BedroomAbvGr": { "label": "Bedrooms Above Ground",    "unit": "count", "min": 1,    "max": 6,    "median": 3    },
+    "FullBath":     { "label": "Full Bathrooms",           "unit": "count", "min": 1,    "max": 3,    "median": 2    },
+    "TotalBsmtSF":  { "label": "Total Basement Area",      "unit": "sq ft", "min": 0,    "max": 2153, "median": 991  },
+    "YearBuilt":    { "label": "Year Built",               "unit": "year",  "min": 1900, "max": 2010, "median": 1973 },
+    "GarageCars":   { "label": "Garage Capacity",          "unit": "cars",  "min": 0,    "max": 4,    "median": 2    }
   },
   "total_features": 6
 }
@@ -216,24 +146,25 @@ curl http://localhost:8000/features
 
 ---
 
-### `POST /predict` ⭐
+### `POST /predict` ⭐ — Predict House Price
 
-**The main endpoint.** Send house features as JSON and receive a predicted sale price.
+**The main endpoint.** Send 6 house features as JSON, get back the predicted sale price.
 
-**Request Body**
+#### Request Body
 
-| Field | Type | Required | Description | Example |
-|-------|------|----------|-------------|---------|
-| `GrLivArea` | integer | ✅ | Above-ground living area in sq ft | `1800` |
-| `BedroomAbvGr` | integer | ✅ | Number of bedrooms above ground | `3` |
-| `FullBath` | integer | ✅ | Number of full bathrooms | `2` |
-| `TotalBsmtSF` | integer | ✅ | Total basement area in sq ft | `900` |
-| `YearBuilt` | integer | ✅ | Year the house was originally built | `2001` |
-| `GarageCars` | integer | ✅ | Garage capacity (number of cars) | `2` |
+| Field | Type | Description | Example |
+|-------|------|-------------|---------|
+| `GrLivArea` | integer | Above-ground living area (sq ft) | `1800` |
+| `BedroomAbvGr` | integer | Number of bedrooms above ground | `3` |
+| `FullBath` | integer | Number of full bathrooms | `2` |
+| `TotalBsmtSF` | integer | Total basement area (sq ft) | `900` |
+| `YearBuilt` | integer | Year the house was built | `2001` |
+| `GarageCars` | integer | Garage capacity (number of cars) | `2` |
 
-**Request — curl**
+#### Using curl
+
 ```bash
-curl -X POST http://localhost:8000/predict \
+curl -X POST https://<your-app-name>.onrender.com/predict \
   -H "Content-Type: application/json" \
   -d '{
     "GrLivArea": 1800,
@@ -245,11 +176,12 @@ curl -X POST http://localhost:8000/predict \
   }'
 ```
 
-**Request — Python (requests)**
+#### Using Python
+
 ```python
 import requests
 
-url = "http://localhost:8000/predict"
+API_URL = "https://<your-app-name>.onrender.com"   # 👈 replace with your Render URL
 
 payload = {
     "GrLivArea":    1800,
@@ -260,7 +192,7 @@ payload = {
     "GarageCars":   2
 }
 
-response = requests.post(url, json=payload)
+response = requests.post(f"{API_URL}/predict", json=payload)
 data = response.json()
 
 print(f"Predicted Price : ${data['predicted_price']:,.0f}")
@@ -268,9 +200,12 @@ print(f"Low  Estimate   : ${data['predicted_price_low']:,.0f}")
 print(f"High Estimate   : ${data['predicted_price_high']:,.0f}")
 ```
 
-**Request — JavaScript (fetch)**
+#### Using JavaScript (fetch)
+
 ```javascript
-const response = await fetch("http://localhost:8000/predict", {
+const API_URL = "https://<your-app-name>.onrender.com";  // 👈 replace with your Render URL
+
+const response = await fetch(`${API_URL}/predict`, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
@@ -285,9 +220,11 @@ const response = await fetch("http://localhost:8000/predict", {
 
 const data = await response.json();
 console.log(`Predicted Price: $${data.predicted_price.toLocaleString()}`);
+console.log(`Range: $${data.predicted_price_low.toLocaleString()} – $${data.predicted_price_high.toLocaleString()}`);
 ```
 
-**Response**
+#### Response
+
 ```json
 {
   "predicted_price": 198450.75,
@@ -306,36 +243,25 @@ console.log(`Predicted Price: $${data.predicted_price.toLocaleString()}`);
 }
 ```
 
-**Response Fields**
+#### Error Responses
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `predicted_price` | float | Point estimate of sale price in USD |
-| `predicted_price_low` | float | Lower bound (−10% confidence band) |
-| `predicted_price_high` | float | Upper bound (+10% confidence band) |
-| `currency` | string | Always `"USD"` |
-| `confidence_interval` | string | Always `"±10%"` |
-| `inputs` | object | Echo of the input features sent |
-
-**Error Responses**
-
-| Status | Reason |
-|--------|--------|
-| `422 Unprocessable Entity` | Invalid or missing field in request body |
-| `503 Service Unavailable` | Model not loaded (call `GET /model/retrain`) |
+| HTTP Status | Meaning |
+|-------------|---------|
+| `200 OK` | Prediction successful |
+| `422 Unprocessable Entity` | Missing or invalid field in request body |
+| `503 Service Unavailable` | Model not loaded — call `GET /model/retrain` |
 
 ---
 
-### `GET /model/metrics`
+### `GET /model/metrics` — Model Performance
 
-Returns the trained model's performance metrics evaluated on the held-out test set.
+Returns the model's evaluation metrics on the held-out test set.
 
-**Request**
 ```bash
-curl http://localhost:8000/model/metrics
+curl https://<your-app-name>.onrender.com/model/metrics
 ```
 
-**Response**
+**Response:**
 ```json
 {
   "r2": 0.7934,
@@ -355,27 +281,24 @@ curl http://localhost:8000/model/metrics
 }
 ```
 
-**Metrics Explained**
-
-| Metric | Value | What it means |
-|--------|-------|---------------|
-| `r2` | 0.79 | The model explains 79% of the variance in house prices |
-| `rmse` | ~$37K | Average prediction error (in dollars) |
-| `mae` | ~$26K | Median prediction error (less sensitive to outliers) |
-| `coefficients` | — | Weight of each feature (log-scale; higher = stronger effect) |
+| Metric | Meaning |
+|--------|---------|
+| `r2` | 79% of price variance is explained by the model |
+| `rmse` | Average prediction error in dollars |
+| `mae` | Median prediction error (less affected by outliers) |
+| `coefficients` | Feature weights — higher = stronger price influence |
 
 ---
 
-### `GET /model/retrain`
+### `GET /model/retrain` — Retrain
 
-Retrains the model from scratch using `train.csv`. Returns the updated metrics.
+Retrains the model fresh from `train.csv`. Useful after updating data.
 
-**Request**
 ```bash
-curl http://localhost:8000/model/retrain
+curl https://<your-app-name>.onrender.com/model/retrain
 ```
 
-**Response**
+**Response:**
 ```json
 {
   "message": "✅ Model retrained successfully.",
@@ -391,35 +314,64 @@ curl http://localhost:8000/model/retrain
 
 ---
 
+## 🚀 Deploy the API to Render (Free)
+
+Deploy the FastAPI backend so anyone can call the endpoints via a public URL.
+
+### Step 1 — Sign Up / Log In
+Go to **[https://render.com](https://render.com)** and sign in with your **GitHub** account.
+
+### Step 2 — Create a New Web Service
+- Click **"New +"** → **"Web Service"**
+- Connect your GitHub repo: **`Abhisheknath25/PRODIGY_ML_01`**
+
+### Step 3 — Configure the Service
+
+| Setting | Value |
+|---------|-------|
+| **Name** | `house-price-api` (or any name you choose) |
+| **Runtime** | `Python 3` |
+| **Build Command** | `pip install -r requirements.txt` |
+| **Start Command** | `uvicorn api:app --host 0.0.0.0 --port $PORT` |
+| **Instance Type** | `Free` |
+
+### Step 4 — Deploy!
+Click **"Create Web Service"**. Render will:
+1. Clone your GitHub repo
+2. Run `pip install -r requirements.txt`
+3. Start the FastAPI server
+
+After ~3 minutes you'll get a live URL like:
+```
+https://house-price-api.onrender.com
+```
+
+### Step 5 — Update the README
+Replace `<your-app-name>` everywhere in this README with your actual Render app name.
+
+> ⚠️ **Free tier note:** The free Render service sleeps after 15 minutes of inactivity.  
+> The first request after sleep takes ~30 seconds to wake up. Subsequent requests are instant.
+
+---
+
 ## 💻 Run Locally
 
-### Prerequisites
-- Python 3.9+
-- Git
-
-### Clone & Install
-
 ```bash
+# Clone the repo
 git clone https://github.com/Abhisheknath25/PRODIGY_ML_01.git
 cd PRODIGY_ML_01
+
+# Install dependencies
 pip install -r requirements.txt
-```
 
-### Run the Streamlit Web App
-
-```bash
+# Run the Streamlit web app
 streamlit run app.py
-```
+# → Open http://localhost:8501
 
-Open: **http://localhost:8501**
-
-### Run the FastAPI REST API
-
-```bash
+# Run the FastAPI REST API (in a separate terminal)
 python api.py
+# → Open http://localhost:8000/docs
 ```
-
-Open: **http://localhost:8000/docs** (Swagger UI)
 
 ---
 
@@ -428,16 +380,17 @@ Open: **http://localhost:8000/docs** (Swagger UI)
 ```
 PRODIGY_ML_01/
 │
-├── app.py               # Streamlit web app (interactive UI)
-├── api.py               # FastAPI REST API (HTTP endpoints)
-├── model.py             # Shared ML logic (training, prediction)
-├── train.csv            # Ames Housing Dataset (1,460 houses)
-├── requirements.txt     # Python dependencies
+├── app.py              # Streamlit web app (interactive UI + charts)
+├── api.py              # FastAPI REST API (HTTP endpoints)
+├── model.py            # Shared ML logic (train, predict, utilities)
+├── train.csv           # Ames Housing Dataset (1,460 houses)
+├── requirements.txt    # Python dependencies
+├── render.yaml         # Render.com deployment config
 │
 ├── .streamlit/
-│   └── config.toml      # Custom dark theme for Streamlit
+│   └── config.toml     # Custom dark theme for Streamlit
 │
-└── ML_Task_01.py        # Original script (legacy)
+└── ML_Task_01.py       # Original script (legacy)
 ```
 
 ---
@@ -447,22 +400,32 @@ PRODIGY_ML_01/
 | Property | Value |
 |----------|-------|
 | Algorithm | Linear Regression |
-| Features | 6 |
-| Target transformation | `log1p(SalePrice)` |
-| Preprocessing | `StandardScaler` |
-| Train/Test Split | 80% / 20% |
+| Features used | 6 |
+| Target | `log1p(SalePrice)` → converted back to USD |
+| Preprocessing | StandardScaler |
+| Train / Test split | 80% / 20% |
 | R² Score | ~0.79 |
 | RMSE | ~$37,000 |
 | MAE | ~$26,000 |
+
+### Features
+
+| Feature | Description |
+|---------|-------------|
+| `GrLivArea` | Above-ground living area (sq ft) |
+| `BedroomAbvGr` | Bedrooms above ground |
+| `FullBath` | Full bathrooms |
+| `TotalBsmtSF` | Total basement area (sq ft) |
+| `YearBuilt` | Original construction year |
+| `GarageCars` | Garage capacity (cars) |
 
 ---
 
 ## 📊 Dataset
 
-- **Name:** Ames Housing Dataset
 - **Source:** [Kaggle — House Prices: Advanced Regression Techniques](https://www.kaggle.com/c/house-prices-advanced-regression-techniques)
-- **Samples:** 1,460 residential homes
-- **Target:** `SalePrice` — sale price in USD
+- **Samples:** 1,460 residential homes in Ames, Iowa
+- **Target:** `SalePrice` in USD
 
 ---
 
@@ -474,8 +437,10 @@ PRODIGY_ML_01/
 
 <div align="center">
 
-⭐ **Star this repo if you found it helpful!** ⭐
+⭐ **Star this repo if you found it useful!** ⭐
 
-**Live App → [https://appigyml01-ayga9j3fukya5hk2j4my5t.streamlit.app/](https://appigyml01-ayga9j3fukya5hk2j4my5t.streamlit.app/)**
+🌐 [Streamlit App](https://appigyml01-ayga9j3fukya5hk2j4my5t.streamlit.app/) &nbsp;·&nbsp;
+📡 [API Docs](https://house-price-api.onrender.com/docs) &nbsp;·&nbsp;
+💻 [GitHub](https://github.com/Abhisheknath25/PRODIGY_ML_01)
 
 </div>
